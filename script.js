@@ -34,3 +34,17 @@ function showFunctions(){
 let result = add(10,20);
 document.getElementById("functionOutput").innerHTML= "<p>Function Declaration Output:</p>" +result;
 }
+function runVariables() {
+    var name = "Renuka";
+    name = "Student";
+
+    let age = 20;
+    age = 21;
+
+    const college = "RGUKT Nuzvid";
+
+    document.getElementById("variableOutput").innerHTML =
+        "Name: " + name + "<br>" +
+        "Age: " + age + "<br>" +
+        "College: " + college;
+}
