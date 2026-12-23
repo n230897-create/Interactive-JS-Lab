@@ -40,10 +40,10 @@ button:hover {
 }
 pre{
     display: table;
-    background-color:#25213B;
-    color: #eae5ff;
+    background-color:rgba(37, 33, 59,0.2);
+    color: #5a09fc;
     padding:20px;
     border-radius: 10px;
-    border: 2px solid #5B3CC4;
-     max-width: 100%;
+    border: 2px solid rgb(69, 41, 160);
+    max-width: 100%;
 }
