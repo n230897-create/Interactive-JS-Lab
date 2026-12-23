@@ -27,3 +27,10 @@ function showScope() {
         "<p><b>Block Scope:</b> " + topic + "</p>" +
         "<p><b>Lexical Scope:</b><br>" + innerFunction() + "</p>";
 }
+function showFunctions(){
+    function add(a,b){
+        return a+b;
+    }
+let result = add(10,20);
+document.getElementById("functionOutput").innerHTML= "<p>Function Declaration Output:</p>" +result;
+}
