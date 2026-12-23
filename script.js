@@ -9,3 +9,21 @@ console.log("College:", college);
 function showMessage() {
     alert("Welcome! Let's learn JavaScript together!");
 }
+function showScope() {
+    let globalMessage = college;
+    let functionSubject = "JavaScript";
+    let topic;
+    {
+        let blockTopic = "Variables and Scope";
+        topic = blockTopic;
+    }
+    function innerFunction() {
+        return "College: " + globalMessage +
+               "<br>Subject: " + functionSubject;
+    }
+    document.getElementById("scopeOutput").innerHTML =
+        "<p><b>Global Scope:</b> " + globalMessage + "</p>" +
+        "<p><b>Function Scope:</b> " + functionSubject + "</p>" +
+        "<p><b>Block Scope:</b> " + topic + "</p>" +
+        "<p><b>Lexical Scope:</b><br>" + innerFunction() + "</p>";
+}

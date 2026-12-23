@@ -18,8 +18,69 @@
     </nav>
 <section id="home">
     <h2>Welcome to Interactive JavaScript Lab</h2>
-    <p>Learn JavaScript concepts with practical examples.</p>
+    <p>Learn JavaScript concepts with  examples.</p>
     <button onclick="showMessage()">Click Me</button>
 </section>
+<section id="variables">
+    <h2>JavaScript Variables & Scope</h2>
+    <p>Variables are containers used to store data in JavaScript. JavaScript provides three keywords: var, let and const.</p>
+    <h3>1. var</h3>
+    <p>var is function-scoped and allows redeclaration and reassignment.</p>
+    <h3>2. let</h3>
+    <p>let is block-scoped and allows reassignment but not redeclaration in the same scope.</p>
+    <h3>3. const</h3>
+    <p>const is block-scoped and does not allow reassignment or redeclaration.</p>
+    <h3>Types of Scope</h3>
+    <h4>1. Global Scope</h4>
+    <p>A variable declared outside all functions and blocks can be accessed throughout its accessible scope.</p>
+    <h4>2. Function Scope</h4>
+    <p>A variable declared inside a function can be accessed only within that function.</p>
+    <h4>3. Block Scope</h4>
+    <p>A variable declared with let or const inside a block can be accessed only inside that block.</p>
+    <h4>4. Lexical Scope</h4>
+    <p>An inner function can access variables declared in its outer function.</p>
+<h3>Scope Demonstration</h3>
+<h4>Input (JavaScript Code)</h4>
+<pre>
+let college = "RGUKT Nuzvid";
+
+function showScope() {
+    let subject = "JavaScript";
+
+    {
+        let topic = "Variables and Scope";
+        console.log(topic);
+    }
+
+    console.log(college);
+    console.log(subject);
+}
+</pre>
+<button onclick="showScope()">Run Code</button>
+<h4>Output</h4>
+<div id="scopeOutput">
+Click Run Code to see the Output.</div>
+</section>
+<section id="functions">
+        <h2>JavaScript Functions</h2>
+        <p>Understand function declarations, function expressions, arrow functions and more.</p>
+</section>
+<section id="events">
+        <h2>JavaScript Events</h2>
+        <p>Explore mouse events, keyboard events, form events and window events.</p>
+</section>
+<section id="triggers">
+        <h2>JavaScript Event Triggers</h2>
+        <p>Learn inline event handling, event listeners and programmatically triggering events.</p>
+</section>
+<section id="popups">
+        <h2>JavaScript Popup Boxes</h2>
+        <p>Explore alert(), confirm() and prompt() popup methods.</p>
+</section>
+<section id="cart">
+        <h2>Campus Canteen Ordering System</h2>
+        <p>Explore food items, add items to your cart and calculate your bill.</p>
+</section>
+
 </body>
-</html>
+</html> 
