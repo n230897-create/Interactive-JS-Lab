@@ -84,3 +84,197 @@ function addMessage() {
 }
 
 addButton.addEventListener("click", addMessage);
+document.getElementById("removeButton").addEventListener("click", function() {
+    addButton.removeEventListener("click", addMessage);
+
+    document.getElementById("addOutput").innerHTML =
+        "Event listener removed!";
+});
+document.getElementById("originalButton").addEventListener("click", function() {
+    document.getElementById("clickOutput").innerHTML =
+        "Original button was clicked!";
+});
+function triggerClick() {
+    document.getElementById("originalButton").click();
+}
+// Alert Box
+function showAlert() {
+    alert("Welcome to Campus Canteen!");
+}
+
+// Confirm Box
+function showConfirm() {
+    let result = confirm("Do you want to place an order?");
+
+    if (result) {
+        document.getElementById("confirmOutput").innerHTML =
+            "You confirmed the order!";
+    } else {
+        document.getElementById("confirmOutput").innerHTML =
+            "You cancelled the order.";
+    }
+}
+
+// Prompt Box
+function showPrompt() {
+    let name = prompt("Enter your name:");
+
+    if (name === null) {
+        document.getElementById("promptOutput").innerHTML =
+            "You cancelled the prompt.";
+    } else if (name.trim() === "") {
+        document.getElementById("promptOutput").innerHTML =
+            "You did not enter a name.";
+    } else {
+        document.getElementById("promptOutput").innerHTML =
+            "Welcome, " + name + "!";
+    }
+}
+// Shopping Cart
+let cart = [];
+
+function addToCart(foodName, price) {
+
+    let existingItem = cart.find(item => item.name === foodName);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: foodName,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+}
+function displayCart() {
+
+    let cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(function(item) {
+
+        cartItems.innerHTML +=
+            "<p>" + item.name +
+            " - ₹" + item.price +
+            " × " + item.quantity +
+            "</p>";
+    });
+}
+function displayCart() {
+
+    let cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "Your cart is empty.";
+        return;
+    }
+
+    cart.forEach(function(item, index) {
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+
+                <h4>${item.name}</h4>
+
+                <p>Price: ₹${item.price}</p>
+
+                <p>Quantity: ${item.quantity}</p>
+
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+
+                <button onclick="changeQuantity(${index}, -1)">-</button>
+
+                <button onclick="removeFromCart(${index})">
+                    Remove
+                </button>
+
+            </div>
+        `;
+            calculateBill();
+    });
+}
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    displayCart();
+}
+function removeFromCart(index) {
+
+    cart.splice(index, 1);
+
+    displayCart();
+}
+function calculateBill() {
+
+    let subtotal = 0;
+
+    cart.forEach(function(item) {
+        subtotal += item.price * item.quantity;
+    });
+
+    let gst = subtotal * 0.05;
+
+    let discount = 0;
+
+    if (subtotal >= 500) {
+        discount = subtotal * 0.10;
+    }
+
+    let finalAmount = subtotal + gst - discount;
+
+    document.getElementById("subtotal").innerHTML =
+        "Subtotal: ₹" + subtotal.toFixed(2);
+
+    document.getElementById("gst").innerHTML =
+        "GST (5%): ₹" + gst.toFixed(2);
+
+    document.getElementById("discount").innerHTML =
+        "Discount: ₹" + discount.toFixed(2);
+
+    document.getElementById("finalTotal").innerHTML =
+        "Final Total: ₹" + finalAmount.toFixed(2);
+}
+function placeOrder() {
+
+    if (cart.length === 0) {
+        alert("Please add food items to your cart!");
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+        total += item.price * item.quantity;
+    });
+
+    let gst = total * 0.05;
+
+    let discount = 0;
+
+    if (total >= 500) {
+        discount = total * 0.10;
+    }
+
+    let finalAmount = total + gst - discount;
+
+    alert("Your order has been placed successfully!");
+
+    document.getElementById("orderOutput").innerHTML =
+        "Order Confirmed!<br>" +
+        "Total Amount: ₹" + finalAmount.toFixed(2);
+
+    cart = [];
+
+    displayCart();
+}

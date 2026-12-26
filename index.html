@@ -176,23 +176,79 @@ let result = add(10, 20);
     <button id="originalButton">Original Button</button>
     <button onclick="triggerClick()">Trigger Click</button>
     <p id="clickOutput">Waiting...</p>
-
-    <h3>6. dispatchEvent()</h3>
-    <button id="dispatchButton">Dispatch Event</button>
-    <p id="dispatchOutput">Waiting...</p>
-
-    <h3>7. CustomEvent</h3>
-    <button id="customButton">Trigger Custom Event</button>
-    <p id="customOutput">Waiting...</p>
 </section>
 <section id="popups">
-        <h2>JavaScript Popup Boxes</h2>
-        <p>Explore alert(), confirm() and prompt() popup methods.</p>
+    <h2>JavaScript Popup Boxes</h2>
+
+    <p>
+        JavaScript popup boxes allow websites to display
+        messages, ask for confirmation and collect user input.
+    </p>
+
+    <h3>1. Alert Box</h3>
+    <p>Displays a simple message to the user.</p>
+    <button onclick="showAlert()">Show Alert</button>
+
+    <h3>2. Confirm Box</h3>
+    <p>Asks the user to confirm an action.</p>
+    <button onclick="showConfirm()">Show Confirm</button>
+    <p id="confirmOutput">Waiting for confirmation...</p>
+
+    <h3>3. Prompt Box</h3>
+    <p>Accepts input from the user.</p>
+    <button onclick="showPrompt()">Show Prompt</button>
+    <p id="promptOutput">Waiting for input...</p>
 </section>
 <section id="cart">
-        <h2>Campus Canteen Ordering System</h2>
-        <p>Explore food items, add items to your cart and calculate your bill.</p>
-</section>
+    <h2>Campus Canteen Ordering System</h2>
+    <p>Choose your favourite food items and add them to your cart.</p>
+    <h3>Food Menu</h3>
+    <div class="food-item">
+        <h4>Chicken Biryani</h4>
+        <p>Price: ₹150</p>
+        <button onclick="addToCart('Chicken Biryani', 150)">
+            Add to Cart
+        </button>
+    </div>
+    <div class="food-item">
+        <h4>Veg Fried Rice</h4>
+        <p>Price: ₹100</p>
+        <button onclick="addToCart('Veg Fried Rice', 100)">
+            Add to Cart
+        </button>
+    </div>
+    <div class="food-item">
+        <h4>Pizza</h4>
+        <p>Price: ₹120</p>
+        <button onclick="addToCart('Pizza', 120)">
+            Add to Cart
+        </button>
+    </div>
+    <div class="food-item">
+        <h4>Sandwich</h4>
+        <p>Price: ₹60</p>
+        <button onclick="addToCart('Sandwich', 60)">
+            Add to Cart
+        </button>
+    </div>
+    <h3>Shopping Cart</h3>
+    <div id="cartItems">
+        Your cart is empty.
+    </div>
+    <h3>Bill Details</h3>
 
+<p id="subtotal">Subtotal: ₹0</p>
+
+<p id="gst">GST (5%): ₹0</p>
+
+<p id="discount">Discount: ₹0</p>
+
+<h3 id="finalTotal">Final Total: ₹0</h3>
+<h3>Place Your Order</h3>
+
+<button onclick="placeOrder()">Confirm Order</button>
+
+<p id="orderOutput"></p>
+</section>
 </body>
 </html> 
