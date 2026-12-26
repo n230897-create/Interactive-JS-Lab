@@ -48,3 +48,39 @@ function runVariables() {
         "Age: " + age + "<br>" +
         "College: " + college;
 }
+document.getElementById("mouseBtn").addEventListener("click", function() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Button clicked successfully!";
+});
+document.getElementById("keyboardInput").addEventListener("keydown", function(event) {
+    document.getElementById("keyboardOutput").innerHTML =
+        "You pressed: " + event.key;
+});
+document.getElementById("eventForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("studentInput").value;
+
+    document.getElementById("formOutput").innerHTML =
+        "Welcome, " + name + "!";
+});
+window.addEventListener("resize", function() {
+    document.getElementById("windowOutput").innerHTML =
+        "Window width: " + window.innerWidth + "px";
+});
+function inlineTrigger() {
+    document.getElementById("inlineOutput").innerHTML =
+        "Inline event executed!";
+}
+document.getElementById("domButton").onclick = function() {
+    document.getElementById("domOutput").innerHTML =
+        "DOM property event executed!";
+};
+let addButton = document.getElementById("addButton");
+
+function addMessage() {
+    document.getElementById("addOutput").innerHTML =
+        "Event listener added successfully!";
+}
+
+addButton.addEventListener("click", addMessage);

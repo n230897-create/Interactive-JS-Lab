@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive JS Lab</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -107,12 +109,81 @@ let result = add(10, 20);
     </div>
 </section>
 <section id="events">
-        <h2>JavaScript Events</h2>
-        <p>Explore mouse events, keyboard events, form events and window events.</p>
+    <h2>JavaScript Events</h2>
+
+    <p>
+        JavaScript events are actions performed by users
+        or the browser. Events help make webpages interactive.
+    </p>
+
+    <h3>1. Mouse Events</h3>
+    <p>Mouse events occur when users interact with a mouse.</p>
+
+    <button id="mouseBtn">Click Me</button>
+    <p id="mouseOutput">Waiting for mouse event...</p>
+
+    <h3>2. Keyboard Events</h3>
+    <p>Keyboard events occur when users press or release keys.</p>
+
+    <input type="text" id="keyboardInput"
+           placeholder="Type something here">
+    <p id="keyboardOutput">Waiting for keyboard event...</p>
+
+    <h3>3. Form Events</h3>
+    <p>Form events occur when users interact with forms.</p>
+
+    <form id="eventForm">
+        <input type="text" id="studentInput"
+               placeholder="Enter your name" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="formOutput">Form output will appear here.</p>
+
+    <h3>4. Window Events</h3>
+    <p>Window events occur when browser window actions happen.</p>
+
+    <p id="windowOutput">
+        Resize your browser window to see the event.
+    </p>
 </section>
 <section id="triggers">
-        <h2>JavaScript Event Triggers</h2>
-        <p>Learn inline event handling, event listeners and programmatically triggering events.</p>
+    <h2>JavaScript Event Triggers</h2>
+
+    <p>
+        Event triggers allow us to handle events and
+        execute JavaScript code when an action occurs.
+    </p>
+
+    <h3>1. Inline Event Handling</h3>
+    <button onclick="inlineTrigger()">
+        Inline Click
+    </button>
+    <p id="inlineOutput">Waiting...</p>
+
+    <h3>2. DOM Property</h3>
+    <button id="domButton">DOM Property Click</button>
+    <p id="domOutput">Waiting...</p>
+
+    <h3>3. addEventListener()</h3>
+    <button id="addButton">Add Event Listener</button>
+    <p id="addOutput">Waiting...</p>
+
+    <h3>4. removeEventListener()</h3>
+    <button id="removeButton">Remove Event Listener</button>
+
+    <h3>5. click() Method</h3>
+    <button id="originalButton">Original Button</button>
+    <button onclick="triggerClick()">Trigger Click</button>
+    <p id="clickOutput">Waiting...</p>
+
+    <h3>6. dispatchEvent()</h3>
+    <button id="dispatchButton">Dispatch Event</button>
+    <p id="dispatchOutput">Waiting...</p>
+
+    <h3>7. CustomEvent</h3>
+    <button id="customButton">Trigger Custom Event</button>
+    <p id="customOutput">Waiting...</p>
 </section>
 <section id="popups">
         <h2>JavaScript Popup Boxes</h2>
