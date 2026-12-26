@@ -278,3 +278,46 @@ function placeOrder() {
 
     displayCart();
 }
+function toggleExplore(sectionId) {
+    let content = document.getElementById(sectionId);
+
+    if (content.hidden) {
+        content.hidden = false;
+    } else {
+        content.hidden = true;
+    }
+}
+
+function showFunctionDeclaration() {
+    function greet() {
+        return "Hello, JavaScript!";
+    }
+
+    document.getElementById("declarationOutput").innerHTML =
+        greet();
+}
+function showFunctionExpression() {
+    const welcome = function() {
+        return "Welcome to JavaScript!";
+    };
+    document.getElementById("expressionOutput").innerHTML =
+        welcome();
+}
+function showArrowFunction() {
+    const add = (a, b) => a + b;
+
+    document.getElementById("arrowOutput").innerHTML =
+        "Addition: " + add(10, 20);
+}
+function showAnonymousFunction() {
+    setTimeout(function() {
+        document.getElementById("anonymousOutput").innerHTML =
+            "Anonymous function executed!";
+    }, 500);
+}
+function showIIFE() {
+    (function() {
+        document.getElementById("iifeOutput").innerHTML =
+            "IIFE executed immediately!";
+    })();
+}

@@ -47,3 +47,301 @@ pre{
     border: 2px solid rgb(69, 41, 160);
     max-width: 100%;
 }
+.hero {
+    background: linear-gradient(135deg, #5636B5, #8B70D8);
+    color: white;
+    padding: 65px 45px;
+    border-radius: 18px;
+    margin: 25px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+}
+.hero-content {
+    max-width: 650px;
+}
+.welcome-tag {
+    color: #E9DFFF;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+.hero-content p {
+    line-height: 1.7;
+}
+.explore-btn {
+    display: inline-block;
+    background-color: white;
+    color: #5636B5;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+.explore-btn:hover {
+    background-color: #E9DFFF;
+}
+
+.hero-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px 22px;
+    border-radius: 10px;
+}
+
+.info-card h3 {
+    margin: 0;
+}
+
+.info-card p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+function toggleExplore(sectionId) {
+
+    let content = document.getElementById(sectionId);
+
+    content.hidden = !content.hidden;
+
+}
+
+/* ===== GLOBAL DESIGN ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #F7F5FF;
+    color: #29243B;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav {
+    background: linear-gradient(120deg, #35216F, #7654CE);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 18px rgba(53, 33, 111, 0.2);
+}
+
+nav h2 {
+    color: white;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #FFE8F1;
+    transform: translateY(-2px);
+}
+
+/* ===== CONTENT SECTIONS ===== */
+
+section {
+    background: white;
+    margin: 28px auto;
+    padding: 35px;
+    max-width: 1200px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(65, 45, 120, 0.07);
+}
+
+section h2 {
+    color: #5636B5;
+    font-size: 27px;
+}
+
+section h3 {
+    color: #49318E;
+}
+
+section p {
+    line-height: 1.8;
+}
+
+/* ===== BUTTONS ===== */
+
+button,
+.explore-btn {
+    background: #5636B5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+button:hover,
+.explore-btn:hover {
+    background: #7654CE;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(86, 54, 181, 0.2);
+}
+
+.section-explore-btn {
+    background: #5636B5;
+    margin: 12px 0;
+}
+
+/* ===== INTERACTIVE CONTENT ===== */
+
+pre {
+    background: #F1ECFF;
+    color: #35216F;
+    padding: 20px;
+    border-left: 5px solid #7654CE;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 14px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #D6C9F5;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7654CE;
+}
+
+#variablesContent,
+#functionsContent {
+    margin-top: 25px;
+}
+
+#variablesContent[hidden],
+#functionsContent[hidden] {
+    display: none;
+}
+
+/* ===== OUTPUT AREAS ===== */
+
+#variableOutput,
+#scopeOutput,
+#declarationOutput,
+#expressionOutput,
+#arrowOutput,
+#anonymousOutput,
+#iifeOutput,
+#mouseOutput,
+#keyboardOutput,
+#formOutput,
+#windowOutput,
+#inlineOutput,
+#domOutput,
+#addOutput,
+#clickOutput,
+#dispatchOutput,
+#customOutput,
+#confirmOutput,
+#promptOutput,
+#orderOutput {
+    background: #F7F3FF;
+    border: 1px solid #E2D8FA;
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 9px;
+}
+
+/* ===== FOOD MENU ===== */
+
+.food-item {
+    display: inline-block;
+    vertical-align: top;
+    width: 230px;
+    background: #FFF8FC;
+    border: 1px solid #F2DCEC;
+    padding: 18px;
+    margin: 12px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.food-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(86, 54, 181, 0.12);
+}
+
+.food-item img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ===== CART ===== */
+
+.cart-item {
+    background: #F7F5FF;
+    border: 1px solid #E5DDF8;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+#finalTotal {
+    background: #EAE4FF;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 650px) {
+    section {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .food-item {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
