@@ -6,8 +6,13 @@
     <title>Interactive JS Lab</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+     <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
 </head>
 <body>
+    <div id="particles-js"></div>
     <header>
     <h2 class="logo">Campus Bites</h2>
     <nav class="navbar">
@@ -21,15 +26,16 @@
 </header>
 <section id="home">
     <div>
-     <h1>Welcome to Our Campus Canteen</h1>
+     <h1 id="typewriter">Welcome to Our Campus Canteen</h1>
+
         <p>Your favourite meals and snacks, all in one place. Take a break and enjoy something delicious!</p>
         <a href="#menu" class="menu-btn">Check Out the Menu</a>
     </div>
 </section>
 <section id="menu">
     <p>Choose your favourite food items and add them to your cart.</p>
-    <h3>Food Menu</h3>
-    <div class="food-item">
+    <h3 id="heading">Food Menu</h3>
+    <div class="food-item"  data-tilt>
         <img src="images/chickenbiryani.jpg" alt="Chicken Biryani">
         <h4>Chicken Biryani</h4>
         <p>Price: ₹150</p>
@@ -37,7 +43,7 @@
             Add to Cart
         </button>
     </div>
-    <div class="food-item">
+    <div class="food-item" data-tilt>
         <img src="images/friedrice.jpg" alt="Veg fried rice">
         <h4>Veg Fried Rice</h4>
         <p>Price: ₹100</p>
@@ -45,7 +51,7 @@
             Add to Cart
         </button>
     </div>
-    <div class="food-item">
+    <div class="food-item" data-tilt>
         <img src="images/masaladosa.jpg" alt="Masala Dosa">
         <h4>Masala Dosa</h4>
         <p>Price: ₹70</p>
@@ -53,7 +59,7 @@
             Add to Cart
         </button>
     </div>
-    <div class="food-item">
+    <div class="food-item" data-tilt>
         <img src="images/sandwich.jpg" alt="Sandwich">
         <h4>Sandwich</h4>
         <p>Price: ₹60</p>
@@ -61,7 +67,7 @@
             Add to Cart
         </button>
     </div>
-    <div class="food-item">
+    <div class="food-item" data-tilt>
         <img src="images/freshjuice.jpg" alt="Fresh Juice">
         <h4>Fresh Juice</h4>
         <p>Price: ₹40</p>
@@ -97,11 +103,8 @@
     </div>
 </section>
 <section id="contact" class="contact-section">
-
     <h2>Contact Us</h2>
-
     <p>Have a question or need help with your order? Get in touch with us.</p>
-
     <div class="contact-details">
 
         <p><strong>Location:</strong> College Campus</p>

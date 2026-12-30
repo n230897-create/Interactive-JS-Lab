@@ -171,4 +171,26 @@ button:hover,
     }
 }
 
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
 
+header,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+.food-card {
+    width: 250px;
+    padding: 30px;
+    background-color: #DDE8C8;
+    border-radius: 15px;
+    text-align: center;
+}

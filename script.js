@@ -137,4 +137,41 @@ function placeOrder() {
 document.addEventListener("cartUpdated", function() {
     console.log("Cart has been updated!");
 });
-
+const app = document.getElementById("typewriter");
+const writer = new Typewriter(app, {
+    loop: true
+});
+writer
+    .typeString("Welcome to RGUKT Canteen!")
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString("Delicious Food Awaits You!")
+    .pauseFor(1500)
+    .deleteAll()
+    .start();
+ particlesJS("particles-js", {
+    particles: {
+        number: {
+            value: 80
+        },
+        color: {
+            value: ["#386641", "#8FAF65", "#DDE8C8", "#F4A261"]
+        },
+        size: {
+            value: 6
+        },
+        opacity:{
+            value:1
+        }
+    }
+});VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+    max: 25,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.5
+});
+gsap.from("#heading", {
+    x: -200,
+    duration: 2,
+    opacity: 0
+});
