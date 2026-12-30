@@ -8,274 +8,29 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <nav>
-       <h2>Interactive JS Lab</h2>
+    <header>
+    <h2 class="logo">Campus Bites</h2>
+    <nav class="navbar">
         <a href="#home">Home</a>
-        <a href="#variables">Variables & Scope</a>
-        <a href="#functions">Functions</a>
-        <a href="#events">Events</a>
-        <a href="#triggers">Event Triggers</a>
-        <a href="#popups">Popup Boxes</a>
-        <a href="#cart">Food Menu & Cart</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">Shooping Cart</a>
+        <a href="#order">Orders</a>
     </nav>
-
-<section id="home" class="hero">
-
-    <div class="hero-content">
-        <p class="welcome-tag">WELCOME TO INTERACTIVE JS LAB</p>
-
-        <h1>Learn JavaScript<br>By Exploring!</h1>
-
-        <p>
-            Discover JavaScript concepts through
-            interactive examples, practical activities
-            and real-time demonstrations.
-        </p>
-
-        <a href="#variables" class="explore-btn">
-            Explore Now →
-        </a>
-    </div>
-
-    <div class="hero-info">
-        <div class="info-card">
-            <h3>7</h3>
-            <p>Learning Sections</p>
-        </div>
-
-        <div class="info-card">
-            <h3>Interactive</h3>
-            <p>Practical Examples</p>
-        </div>
-    </div>
-
-</section>
-
-<section id="variables">
-    <h2>JavaScript Variables & Scope</h2>
-     <p> Discover how JavaScript stores information and manages variable access.</p>
-     <button onclick="toggleExplore('variablesContent')">
-        Explore Variables & Scope ↓
-    </button>
-    <div id="variablesContent" hidden>
-    <h3>1. var</h3>
-    <p>var is function-scoped and allows redeclaration and reassignment.</p>
-    <h3>2. let</h3>
-    <p>let is block-scoped and allows reassignment but not redeclaration in the same scope.</p>
-    <h3>3. const</h3>
-    <p>const is block-scoped and does not allow reassignment or redeclaration.</p>
-    <h3>Variable Demonstration: var, let and const</h3>
-<pre>
-var name = "Renuka";
-name = "Student";
-
-let age = 20;
-age = 21;
-
-const college = "RGUKT Nuzvid";
-
-console.log("Name:", name);
-console.log("Age:", age);
-console.log("College:", college);
-</pre>
-    <button onclick="runVariables()">Run Code</button>
-     <h4>Output</h4>
-   <div id="variableOutput">
-    Click Run Code to see the output.
-   </div>
-    <h3>Types of Scope</h3>
-    <h4>1. Global Scope</h4>
-    <p>A variable declared outside all functions and blocks can be accessed throughout its accessible scope.</p>
-    <h4>2. Function Scope</h4>
-    <p>A variable declared inside a function can be accessed only within that function.</p>
-    <h4>3. Block Scope</h4>
-    <p>A variable declared with let or const inside a block can be accessed only inside that block.</p>
-    <h4>4. Lexical Scope</h4>
-    <p>An inner function can access variables declared in its outer function.</p>
-<h3>Scope Demonstration</h3>
-<h4>Input (JavaScript Code)</h4>
-<pre>
-let college = "RGUKT Nuzvid";
-
-function showScope() {
-    let subject = "JavaScript";
-
-    {
-        let topic = "Variables and Scope";
-        console.log(topic);
-    }
-
-    console.log(college);
-    console.log(subject);
-}
-</pre>
-<button onclick="showScope()">Run Code</button>
-<h4>Output</h4>
-<div id="scopeOutput">
-Click Run Code to see the Output.</div>
-</div>
-</section>
-
-<section id="functions">
-    <h2>JavaScript Functions</h2>
-    <p>Learn how functions help us reuse code and perform specific tasks.</p>
-
-    <button class="section-explore-btn"
-        onclick="toggleExplore('functionsContent')">
-        Explore JavaScript Functions ↓
-    </button>
-
-    <div id="functionsContent" hidden>
-
-        <h3>What is a Function?</h3>
-        <p>A function is a reusable block of code designed to perform a particular task.</p>
-
-        <h3>1. Function Declaration</h3>
-        <p>A function defined using the function keyword.</p>
-        <pre>
-function greet() {
-    return "Hello, JavaScript!";
-}
-        </pre>
-        <button onclick="showFunctionDeclaration()">Run Example</button>
-        <p id="declarationOutput">Output will appear here.</p>
-
-        <h3>2. Function Expression</h3>
-        <p>A function stored inside a variable.</p>
-        <pre>
-const welcome = function() {
-    return "Welcome to JavaScript!";
-};
-        </pre>
-        <button onclick="showFunctionExpression()">Run Example</button>
-        <p id="expressionOutput">Output will appear here.</p>
-
-        <h3>3. Arrow Function</h3>
-        <p>A shorter way to write a function using the arrow symbol.</p>
-        <pre>
-const add = (a, b) => a + b;
-        </pre>
-        <button onclick="showArrowFunction()">Run Example</button>
-        <p id="arrowOutput">Output will appear here.</p>
-
-        <h3>4. Anonymous Function</h3>
-        <p>A function without a name, often used as a callback.</p>
-        <pre>
-setTimeout(function() {
-    console.log("Anonymous function executed!");
-}, 500);
-        </pre>
-        <button onclick="showAnonymousFunction()">Run Example</button>
-        <p id="anonymousOutput">Output will appear here.</p>
-
-        <h3>5. IIFE</h3>
-        <p>An Immediately Invoked Function Expression runs as soon as it is defined.</p>
-        <pre>
-(function() {
-    console.log("IIFE executed!");
-})();
-        </pre>
-        <button onclick="showIIFE()">Run Example</button>
-        <p id="iifeOutput">Output will appear here.</p>
-
+</body>
+</header>
+<section id="home">
+    <div>
+     <h1>Welcome to Our Campus Canteen</h1>
+        <p>Your favourite meals and snacks, all in one place. Take a break and enjoy something delicious!</p>
+        <a href="#menu" class="menu-btn">Check Out the Menu</a>
     </div>
 </section>
-<section id="events">
-    <h2>JavaScript Events</h2>
-
-    <p>
-        JavaScript events are actions performed by users
-        or the browser. Events help make webpages interactive.
-    </p>
-
-    <h3>1. Mouse Events</h3>
-    <p>Mouse events occur when users interact with a mouse.</p>
-
-    <button id="mouseBtn">Click Me</button>
-    <p id="mouseOutput">Waiting for mouse event...</p>
-
-    <h3>2. Keyboard Events</h3>
-    <p>Keyboard events occur when users press or release keys.</p>
-
-    <input type="text" id="keyboardInput"
-           placeholder="Type something here">
-    <p id="keyboardOutput">Waiting for keyboard event...</p>
-
-    <h3>3. Form Events</h3>
-    <p>Form events occur when users interact with forms.</p>
-
-    <form id="eventForm">
-        <input type="text" id="studentInput"
-               placeholder="Enter your name" required>
-        <button type="submit">Submit</button>
-    </form>
-
-    <p id="formOutput">Form output will appear here.</p>
-
-    <h3>4. Window Events</h3>
-    <p>Window events occur when browser window actions happen.</p>
-
-    <p id="windowOutput">
-        Resize your browser window to see the event.
-    </p>
-</section>
-<section id="triggers">
-    <h2>JavaScript Event Triggers</h2>
-
-    <p>
-        Event triggers allow us to handle events and
-        execute JavaScript code when an action occurs.
-    </p>
-
-    <h3>1. Inline Event Handling</h3>
-    <button onclick="inlineTrigger()">
-        Inline Click
-    </button>
-    <p id="inlineOutput">Waiting...</p>
-
-    <h3>2. DOM Property</h3>
-    <button id="domButton">DOM Property Click</button>
-    <p id="domOutput">Waiting...</p>
-
-    <h3>3. addEventListener()</h3>
-    <button id="addButton">Add Event Listener</button>
-    <p id="addOutput">Waiting...</p>
-
-    <h3>4. removeEventListener()</h3>
-    <button id="removeButton">Remove Event Listener</button>
-
-    <h3>5. click() Method</h3>
-    <button id="originalButton">Original Button</button>
-    <button onclick="triggerClick()">Trigger Click</button>
-    <p id="clickOutput">Waiting...</p>
-</section>
-<section id="popups">
-    <h2>JavaScript Popup Boxes</h2>
-
-    <p>
-        JavaScript popup boxes allow websites to display
-        messages, ask for confirmation and collect user input.
-    </p>
-
-    <h3>1. Alert Box</h3>
-    <p>Displays a simple message to the user.</p>
-    <button onclick="showAlert()">Show Alert</button>
-
-    <h3>2. Confirm Box</h3>
-    <p>Asks the user to confirm an action.</p>
-    <button onclick="showConfirm()">Show Confirm</button>
-    <p id="confirmOutput">Waiting for confirmation...</p>
-
-    <h3>3. Prompt Box</h3>
-    <p>Accepts input from the user.</p>
-    <button onclick="showPrompt()">Show Prompt</button>
-    <p id="promptOutput">Waiting for input...</p>
-</section>
-<section id="cart">
-    <h2>Campus Canteen Ordering System</h2>
+<section id="menu">
     <p>Choose your favourite food items and add them to your cart.</p>
     <h3>Food Menu</h3>
     <div class="food-item">
+        <img src="images/chickenbiryani.jpg" alt="Chicken Biryani">
         <h4>Chicken Biryani</h4>
         <p>Price: ₹150</p>
         <button onclick="addToCart('Chicken Biryani', 150)">
@@ -283,6 +38,7 @@ setTimeout(function() {
         </button>
     </div>
     <div class="food-item">
+        <img src="images/friedrice.jpg" alt="Veg fried rice">
         <h4>Veg Fried Rice</h4>
         <p>Price: ₹100</p>
         <button onclick="addToCart('Veg Fried Rice', 100)">
@@ -290,37 +46,72 @@ setTimeout(function() {
         </button>
     </div>
     <div class="food-item">
-        <h4>Pizza</h4>
-        <p>Price: ₹120</p>
-        <button onclick="addToCart('Pizza', 120)">
+        <img src="images/masaladosa.jpg" alt="Masala Dosa">
+        <h4>Masala Dosa</h4>
+        <p>Price: ₹70</p>
+        <button onclick="addToCart('Masala Dosa', 70)">
             Add to Cart
         </button>
     </div>
     <div class="food-item">
+        <img src="images/sandwich.jpg" alt="Sandwich">
         <h4>Sandwich</h4>
         <p>Price: ₹60</p>
         <button onclick="addToCart('Sandwich', 60)">
             Add to Cart
         </button>
     </div>
-    <h3>Shopping Cart</h3>
+    <div class="food-item">
+        <img src="images/freshjuice.jpg" alt="Fresh Juice">
+        <h4>Fresh Juice</h4>
+        <p>Price: ₹40</p>
+        <button onclick="addToCart('Fresh Juice', 40)">
+            Add to Cart
+        </button>
+    </div>
+<section id="cart">
+    <h2>Your Shopping Cart</h2>
+    <p>Review your selected items before placing your order.</p>
     <div id="cartItems">
         Your cart is empty.
     </div>
-    <h3>Bill Details</h3>
+    <div class="bill-details">
+        <h3>Bill Details</h3>
+        <p id="subtotal">Subtotal: ₹0</p>
+        <p id="gst">GST (5%): ₹0</p>
+        <p id="discount">Discount: ₹0</p>
+        <h3 id="finalTotal">Final Total: ₹0</h3>
+    </div>
+</section>
+<section id="order" class="order-section">
+    <h2>My Order</h2>
+    <p>Review your order details below.</p>
+    <div class="order-details">
+        <h3>Order Summary</h3>
+        <div id="orderItems">
+            No orders placed yet.
+        </div>
+        <h3 id="orderTotal">Total: ₹0</h3>
+        <button onclick="placeOrder()">Confirm Order</button>
+        <p id="orderOutput"></p>
+    </div>
+</section>
+<section id="contact" class="contact-section">
 
-<p id="subtotal">Subtotal: ₹0</p>
+    <h2>Contact Us</h2>
 
-<p id="gst">GST (5%): ₹0</p>
+    <p>Have a question or need help with your order? Get in touch with us.</p>
 
-<p id="discount">Discount: ₹0</p>
+    <div class="contact-details">
 
-<h3 id="finalTotal">Final Total: ₹0</h3>
-<h3>Place Your Order</h3>
+        <p><strong>Location:</strong> College Campus</p>
 
-<button onclick="placeOrder()">Confirm Order</button>
+        <p><strong>Email:</strong> campuscanteen@gmail.com</p>
 
-<p id="orderOutput"></p>
+        <p><strong>Opening Hours:</strong> 9:00 AM – 5:00 PM</p>
+
+    </div>
+
 </section>
 </body>
 </html> 

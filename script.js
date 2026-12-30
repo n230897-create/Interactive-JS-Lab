@@ -1,203 +1,78 @@
-console.log("Welcome to Interactive JavaScript Lab!");
-alert("Welcome to Interactive JavaScript Lab!");
-var studentName = "Renuka";
-let subject = "JavaScript";
-const college = "RGUKT Nuzvid";
-console.log("Student Name:", studentName);
-console.log("Subject:", subject);
-console.log("College:", college);
-function showMessage() {
-    alert("Welcome! Let's learn JavaScript together!");
-}
-function showScope() {
-    let globalMessage = college;
-    let functionSubject = "JavaScript";
-    let topic;
-    {
-        let blockTopic = "Variables and Scope";
-        topic = blockTopic;
-    }
-    function innerFunction() {
-        return "College: " + globalMessage +
-               "<br>Subject: " + functionSubject;
-    }
-    document.getElementById("scopeOutput").innerHTML =
-        "<p><b>Global Scope:</b> " + globalMessage + "</p>" +
-        "<p><b>Function Scope:</b> " + functionSubject + "</p>" +
-        "<p><b>Block Scope:</b> " + topic + "</p>" +
-        "<p><b>Lexical Scope:</b><br>" + innerFunction() + "</p>";
-}
-function showFunctions(){
-    function add(a,b){
-        return a+b;
-    }
-let result = add(10,20);
-document.getElementById("functionOutput").innerHTML= "<p>Function Declaration Output:</p>" +result;
-}
-function runVariables() {
-    var name = "Renuka";
-    name = "Student";
 
-    let age = 20;
-    age = 21;
+const canteenName = "Campus Canteen";
+const GST_RATE = 0.05;
 
-    const college = "RGUKT Nuzvid";
-
-    document.getElementById("variableOutput").innerHTML =
-        "Name: " + name + "<br>" +
-        "Age: " + age + "<br>" +
-        "College: " + college;
-}
-document.getElementById("mouseBtn").addEventListener("click", function() {
-    document.getElementById("mouseOutput").innerHTML =
-        "Button clicked successfully!";
-});
-document.getElementById("keyboardInput").addEventListener("keydown", function(event) {
-    document.getElementById("keyboardOutput").innerHTML =
-        "You pressed: " + event.key;
-});
-document.getElementById("eventForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    let name = document.getElementById("studentInput").value;
-
-    document.getElementById("formOutput").innerHTML =
-        "Welcome, " + name + "!";
-});
-window.addEventListener("resize", function() {
-    document.getElementById("windowOutput").innerHTML =
-        "Window width: " + window.innerWidth + "px";
-});
-function inlineTrigger() {
-    document.getElementById("inlineOutput").innerHTML =
-        "Inline event executed!";
-}
-document.getElementById("domButton").onclick = function() {
-    document.getElementById("domOutput").innerHTML =
-        "DOM property event executed!";
-};
-let addButton = document.getElementById("addButton");
-
-function addMessage() {
-    document.getElementById("addOutput").innerHTML =
-        "Event listener added successfully!";
-}
-
-addButton.addEventListener("click", addMessage);
-document.getElementById("removeButton").addEventListener("click", function() {
-    addButton.removeEventListener("click", addMessage);
-
-    document.getElementById("addOutput").innerHTML =
-        "Event listener removed!";
-});
-document.getElementById("originalButton").addEventListener("click", function() {
-    document.getElementById("clickOutput").innerHTML =
-        "Original button was clicked!";
-});
-function triggerClick() {
-    document.getElementById("originalButton").click();
-}
-// Alert Box
-function showAlert() {
-    alert("Welcome to Campus Canteen!");
-}
-
-// Confirm Box
-function showConfirm() {
-    let result = confirm("Do you want to place an order?");
-
-    if (result) {
-        document.getElementById("confirmOutput").innerHTML =
-            "You confirmed the order!";
-    } else {
-        document.getElementById("confirmOutput").innerHTML =
-            "You cancelled the order.";
-    }
-}
-
-// Prompt Box
-function showPrompt() {
-    let name = prompt("Enter your name:");
-
-    if (name === null) {
-        document.getElementById("promptOutput").innerHTML =
-            "You cancelled the prompt.";
-    } else if (name.trim() === "") {
-        document.getElementById("promptOutput").innerHTML =
-            "You did not enter a name.";
-    } else {
-        document.getElementById("promptOutput").innerHTML =
-            "Welcome, " + name + "!";
-    }
-}
-// Shopping Cart
 let cart = [];
-
-function addToCart(foodName, price) {
-
-    let existingItem = cart.find(item => item.name === foodName);
-
-    if (existingItem) {
-        existingItem.quantity++;
+function addToCart(name, price) {
+    let item = cart.find(food => food.name === name);
+    if (item) {
+        item.quantity++;
     } else {
         cart.push({
-            name: foodName,
+            name: name,
             price: price,
             quantity: 1
         });
     }
-
-    displayCart();
+    updateCart();
+    alert(name + " added to cart!");
 }
-function displayCart() {
-
-    let cartItems = document.getElementById("cartItems");
-
-    cartItems.innerHTML = "";
-
-    cart.forEach(function(item) {
-
-        cartItems.innerHTML +=
-            "<p>" + item.name +
-            " - ₹" + item.price +
-            " × " + item.quantity +
-            "</p>";
+function calculateSubtotal() {
+    let total = 0;
+    cart.forEach(item => {
+        total += item.price * item.quantity;
     });
+    return total;
 }
-function displayCart() {
+const calculateGST = function(subtotal) {
+    return subtotal * GST_RATE;
+};
+const calculateDiscount = (subtotal) => {
+    return subtotal >= 500 ? subtotal * 0.10 : 0;
+};
+function updateCart() {
 
-    let cartItems = document.getElementById("cartItems");
+    let cartDisplay = document.getElementById("cartItems");
 
-    cartItems.innerHTML = "";
+    cartDisplay.innerHTML = "";
 
     if (cart.length === 0) {
-        cartItems.innerHTML = "Your cart is empty.";
-        return;
+        cartDisplay.innerHTML = "Your cart is empty.";
     }
+    cart.forEach((item, index) => {
 
-    cart.forEach(function(item, index) {
-
-        cartItems.innerHTML += `
+        cartDisplay.innerHTML += `
             <div class="cart-item">
-
                 <h4>${item.name}</h4>
-
                 <p>Price: ₹${item.price}</p>
-
                 <p>Quantity: ${item.quantity}</p>
+                <p>Subtotal: ₹${item.price * item.quantity}</p>
 
                 <button onclick="changeQuantity(${index}, 1)">+</button>
-
                 <button onclick="changeQuantity(${index}, -1)">-</button>
-
-                <button onclick="removeFromCart(${index})">
-                    Remove
-                </button>
-
+                <button onclick="removeItem(${index})">Remove</button>
             </div>
         `;
-            calculateBill();
     });
+
+    let subtotal = calculateSubtotal();
+    let gst = calculateGST(subtotal);
+    let discount = calculateDiscount(subtotal);
+    let finalTotal = subtotal + gst - discount;
+
+    document.getElementById("subtotal").innerText =
+        "Subtotal: ₹" + subtotal.toFixed(2);
+
+    document.getElementById("gst").innerText =
+        "GST (5%): ₹" + gst.toFixed(2);
+
+    document.getElementById("discount").innerText =
+        "Discount: ₹" + discount.toFixed(2);
+
+    document.getElementById("finalTotal").innerText =
+        "Final Total: ₹" + finalTotal.toFixed(2);
+
+    document.dispatchEvent(new Event("cartUpdated"));
 }
 function changeQuantity(index, amount) {
 
@@ -207,117 +82,59 @@ function changeQuantity(index, amount) {
         cart.splice(index, 1);
     }
 
-    displayCart();
+    updateCart();
 }
-function removeFromCart(index) {
-
+function removeItem(index) {
     cart.splice(index, 1);
-
-    displayCart();
-}
-function calculateBill() {
-
-    let subtotal = 0;
-
-    cart.forEach(function(item) {
-        subtotal += item.price * item.quantity;
-    });
-
-    let gst = subtotal * 0.05;
-
-    let discount = 0;
-
-    if (subtotal >= 500) {
-        discount = subtotal * 0.10;
-    }
-
-    let finalAmount = subtotal + gst - discount;
-
-    document.getElementById("subtotal").innerHTML =
-        "Subtotal: ₹" + subtotal.toFixed(2);
-
-    document.getElementById("gst").innerHTML =
-        "GST (5%): ₹" + gst.toFixed(2);
-
-    document.getElementById("discount").innerHTML =
-        "Discount: ₹" + discount.toFixed(2);
-
-    document.getElementById("finalTotal").innerHTML =
-        "Final Total: ₹" + finalAmount.toFixed(2);
+    updateCart();
 }
 function placeOrder() {
-
     if (cart.length === 0) {
-        alert("Please add food items to your cart!");
+        alert("Your cart is empty!");
         return;
     }
+    let confirmed = confirm("Do you want to place your order?");
 
-    let total = 0;
+    if (confirmed) {
 
-    cart.forEach(function(item) {
-        total += item.price * item.quantity;
-    });
+        let customerName = prompt("Enter your name:");
 
-    let gst = total * 0.05;
+        if (!customerName || !customerName.trim()) {
+            alert("Please enter your name.");
+            return;
+        }
 
-    let discount = 0;
+        let orderDisplay = document.getElementById("orderItems");
 
-    if (total >= 500) {
-        discount = total * 0.10;
+        orderDisplay.innerHTML = "";
+
+        cart.forEach(item => {
+            orderDisplay.innerHTML += `
+                <p>${item.name} - ${item.quantity} × ₹${item.price}</p>
+            `;
+        });
+
+        let subtotal = calculateSubtotal();
+        let finalTotal = subtotal + calculateGST(subtotal)
+                         - calculateDiscount(subtotal);
+
+        document.getElementById("orderTotal").innerText =
+            "Total: ₹" + finalTotal.toFixed(2);
+
+        document.getElementById("orderOutput").innerText =
+            "Thank you, " + customerName +
+            "! Your order has been placed successfully.";
+
+        alert("Order placed successfully!");
+
+        cart = [];
+        updateCart();
     }
-
-    let finalAmount = total + gst - discount;
-
-    alert("Your order has been placed successfully!");
-
-    document.getElementById("orderOutput").innerHTML =
-        "Order Confirmed!<br>" +
-        "Total Amount: ₹" + finalAmount.toFixed(2);
-
-    cart = [];
-
-    displayCart();
 }
-function toggleExplore(sectionId) {
-    let content = document.getElementById(sectionId);
+(function() {
+    updateCart();
+})();
+document.addEventListener("cartUpdated", function() {
+    console.log("Cart has been updated!");
+});
 
-    if (content.hidden) {
-        content.hidden = false;
-    } else {
-        content.hidden = true;
-    }
-}
-
-function showFunctionDeclaration() {
-    function greet() {
-        return "Hello, JavaScript!";
-    }
-
-    document.getElementById("declarationOutput").innerHTML =
-        greet();
-}
-function showFunctionExpression() {
-    const welcome = function() {
-        return "Welcome to JavaScript!";
-    };
-    document.getElementById("expressionOutput").innerHTML =
-        welcome();
-}
-function showArrowFunction() {
-    const add = (a, b) => a + b;
-
-    document.getElementById("arrowOutput").innerHTML =
-        "Addition: " + add(10, 20);
-}
-function showAnonymousFunction() {
-    setTimeout(function() {
-        document.getElementById("anonymousOutput").innerHTML =
-            "Anonymous function executed!";
-    }, 500);
-}
-function showIIFE() {
-    (function() {
-        document.getElementById("iifeOutput").innerHTML =
-            "IIFE executed immediately!";
-    })();
-}
