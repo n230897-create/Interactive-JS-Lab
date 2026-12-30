@@ -164,7 +164,8 @@ writer
             value:1
         }
     }
-});VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+});
+VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
     max: 25,
     speed: 400,
     glare: true,
@@ -175,3 +176,17 @@ gsap.from("#heading", {
     duration: 2,
     opacity: 0
 });
+const foodCounter = new countUp.CountUp("foodCount", 5, {
+    duration: 3
+});
+const hoursCounter = new countUp.CountUp("foodCount", 8, {
+    duration: 3,
+    suffix: " hrs"
+});
+const gstCounter = new countUp.CountUp("gstCount", 5, {
+    duration: 3,
+    suffix: "%"
+});
+foodCounter.start();
+hoursCounter.start();
+gstCounter.start();
